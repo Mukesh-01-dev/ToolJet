@@ -70,6 +70,8 @@ To set up and run ToolJet on macOS for development, begin by opening your termin
     TOOLJET_DB_USER=postgres
     TOOLJET_DB_HOST=localhost
     TOOLJET_DB_PASS=postgres
+    REDIS_HOST=localhost
+    REDIS_PORT=6379
     ORM_LOGGING=all
    ```
 4. Install and set up Docker
@@ -86,13 +88,13 @@ To set up and run ToolJet on macOS for development, begin by opening your termin
     Start the required development services:
 
     ```bash
-    docker compose up -d postgres postgrest
+    docker compose up -d postgres postgrest redis
     ```
 
     Verify that the services are running:
 
     ```bash
-    docker compose ps postgres postgrest 
+    docker compose ps postgres postgrest redis
     ```
 
     You should see the PostgreSQL, PostgREST services with a status of `Up`.
